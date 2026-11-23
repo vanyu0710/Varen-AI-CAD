@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.29.0-beta">Download Windows v0.29.0-beta</a></b> ·
+  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta">Download Windows v0.30.0-beta</a></b> ·
   <a href="README.md">简体中文</a> ·
   <a href="https://vanyu0710.github.io/Varen-AI-CAD/">Product page</a> ·
   <a href="docs/beta.md">Apply for the beta</a> ·
@@ -111,14 +111,15 @@ Failures produce structured reports and can trigger rollback or another modeling
 
 Local storage does not mean offline inference: prompts, attached sketches, and task context sent to a remote endpoint are subject to that provider's data policy.
 
-## v0.29.0-beta highlights
+## v0.30.0-beta highlights
 
-- **Varen Agent enhanced engine:** an embedded runtime with web search, page reading, project-file reads, researcher/dfm/verifier subagents, skills, and context compaction. The classic engine remains selectable and is used automatically if the enhanced runtime fails to start.
-- **Web search:** Settings supports Tavily-compatible endpoints and the DeepSeek Search API. Search/fetch tool cards show queries, result counts, clickable sources, and real errors; an unavailable source links directly to search settings.
-- **Multimodal planning:** vision-capable planners receive sketches/drawings as image blocks directly instead of a separate visual pre-description.
-- **Professional CAD workspace:** feature tree, face/edge-driven features, assembly export, interference checks, and delivery reports remain; the v2.28 selection-driven kernel capabilities ship in this package.
-- **Idea-to-product (stages 1–2):** requirements refinement, research, evidence review, and autofill. Stages 3–4 remain explicitly marked as not open.
-- **Quality gates:** see the [changelog](CHANGELOG.md) and [release notes](docs/release/v0.29.0-beta-notes.md).
+- **Three-step model wizard:** pick a provider, enter key/model (with model listing), test the connection. Saved keys stay masked, and the wizard opens from the start screen, settings, and the idea workspace.
+- **New entry point and workspace status:** project search, modeling/idea filters, test-project folding, and archive/restore on the start screen; stale-assembly, parts-library revision, and manifest-integrity badges in the workspace.
+- **Idea-to-model loop:** the parts stage is now usable (standard-part catalog plus outsourced/custom parts), a preflight guards the handoff (unfinished stages need an explicit skip), and the requirements sheet always suggests the next action; research evidence can be added back into the sheet.
+- **Kernel v2.28:** precise edge predicates, fillet/chamfer dry-run and maximum radius, body mirroring, controlled STEP import, topology measurement; audit profiles with approval-bound overrides; manifest file locks, revisions, digests, and `verify_state`.
+- **Agent vision loop:** `render_view` returns real iso/front/top PNGs as image content, so the model and the user see the same picture.
+- **Fixes in this release:** updater archive entry limit (the old 30,000 limit rejected an 80k-entry package), the uninstaller being unable to delete itself, and a single corrupt project record no longer wiping every project.
+- **Quality gates:** backend 1305, kernel 717, frontend 327 tests passing. See the [changelog](CHANGELOG.md) and [release notes](docs/release/v0.30.0-beta-notes.md).
 
 ## Engineering knowledge, subagents, and material review
 
@@ -136,9 +137,9 @@ Varen CAD does not treat professional-sounding material names as engineering fac
 
 ### Windows package
 
-The published Windows package checked on GitHub is **v0.29.0-beta** (ZIP about 452 MiB; a setup.exe installer is also provided). The source [VERSION](VERSION) is `0.29.0-beta`. See [project status](docs/PROJECT_STATUS.md).
+The published Windows package checked on GitHub is **v0.30.0-beta** (ZIP about 427 MiB; a setup.exe installer is also provided). The source [VERSION](VERSION) is `0.30.0-beta`. See [project status](docs/PROJECT_STATUS.md).
 
-1. Open the [v0.29.0-beta release](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.29.0-beta). Download `VarenCAD-win64-0.29.0-beta.zip` and its `.sha256` attachment under **Assets** (or grab the `VarenCAD-setup-0.29.0-beta.exe` installer instead), not the source-code archives. Run `Get-FileHash .\VarenCAD-win64-0.29.0-beta.zip -Algorithm SHA256` and compare the result with the checksum file.
+1. Open the [v0.30.0-beta release](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta). Download `VarenCAD-win64-0.30.0-beta.zip` and its `.sha256` attachment under **Assets** (or grab the `VarenCAD-setup-0.30.0-beta.exe` installer instead), not the source-code archives. Run `Get-FileHash .\VarenCAD-win64-0.30.0-beta.zip -Algorithm SHA256` and compare the result with the checksum file. Upgrading from 0.29 requires a manual download: the 0.29 updater caps archive entries and will reject this package.
 2. Extract the archive and run `VarenCAD.exe` (the installer does this for you).
 3. Open **Settings → Model** and configure an OpenAI-compatible endpoint; if you do not host one, the built-in cloud model (invitation-code registration) works too.
 4. Try:

@@ -45,6 +45,7 @@
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
+    picture { display: block; }
     .wrap { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
     .mono { font-family: "DM Mono", monospace; }
     .eyebrow { color: var(--blue); font: 500 10.5px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
@@ -70,11 +71,11 @@
 
     /* hero */
     .hero { padding: 58px 0 36px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(380px, .9fr); gap: 46px; align-items: stretch; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .98fr) minmax(420px, 1.02fr); gap: 36px; align-items: center; }
     .hero-copy { padding: 24px 0 10px; }
     .hero h1 {
       max-width: 790px; margin: 16px 0 22px;
-      font-size: clamp(44px, 6.2vw, 82px); line-height: 1.08; letter-spacing: -.07em; font-weight: 650;
+      font-size: clamp(42px, 4.8vw, 68px); line-height: 1.1; letter-spacing: -.06em; font-weight: 650;
     }
     .hero h1 span { color: var(--blue); font-family: var(--serif); font-weight: 500; font-style: italic; letter-spacing: -.075em; }
     .hero-lede { max-width: 570px; color: var(--muted); font-size: 15px; line-height: 1.95; }
@@ -126,6 +127,31 @@
     .run-approval::before { content: "APPROVED"; padding: 1px 5px; border: 1px solid #d5f36a66; font-size: 8.5px; }
     .run-foot { position: relative; display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--dark-line); color: #6f8e98; font: 9.5px "DM Mono", monospace; }
     .run-foot b { color: #bdd7da; font-weight: 500; }
+
+    /* hero product shot */
+    .hero-shot { margin: 0; border: 1px solid var(--line-strong); background: var(--white); box-shadow: 0 24px 60px #1125311a; }
+    .hero-shot-bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--ink); color: #cfe1e7; font: 10px "DM Mono", monospace; letter-spacing: .04em; }
+    .hero-shot-bar .dots { display: flex; gap: 5px; flex: none; }
+    .hero-shot-bar .dots i { width: 6px; height: 6px; border-radius: 50%; background: #ffffff3d; }
+    .hero-shot-bar .title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #eaf6f8; }
+    .hero-shot-bar .tag { flex: none; color: var(--signal); }
+    .hero-shot img { display: block; width: 100%; height: auto; }
+    .hero-shot figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); background: #fbfaf6; color: var(--muted); font: 9.5px "DM Mono", monospace; }
+    .hero-shot figcaption span:last-child { color: var(--blue); white-space: nowrap; }
+
+    /* agent trace band */
+    .trace-band { background: var(--dark); color: #d7e7eb; padding: 26px 0 20px; margin-top: 6px; }
+    .trace-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .trace-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--dark-line); }
+    .trace-step { padding: 16px 18px 12px; border-bottom: 0; border-right: 1px solid var(--dark-line); }
+    .trace-step:first-child { padding-left: 0; }
+    .trace-step:last-child { border-right: 0; padding-right: 0; }
+    .trace-step h3 { margin: 0 0 4px; color: #f4fbfc; font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+    .trace-step p { margin: 0; color: #9ab1b9; font-size: 11px; line-height: 1.6; }
+    .trace-step .run-query { display: block; margin-top: 8px; padding: 5px 7px; border: 1px solid #dcebf01c; background: #ffffff08; color: #cce3e6; font: 9.5px "DM Mono", monospace; overflow-wrap: anywhere; }
+    .trace-step .source-row { margin-top: 7px; }
+    .trace-foot { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--dark-line); color: #6f8e98; font: 9.5px "DM Mono", monospace; }
+    .trace-foot b { color: #bdd7da; font-weight: 500; }
 
     /* proof */
     .proof { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); background: #f8f7f2cc; }
@@ -179,13 +205,16 @@
     .surface-point { padding: 14px 0; border-bottom: 1px solid var(--dark-line); }
     .surface-point b { display: block; color: #f1fafb; font-size: 12.5px; font-weight: 600; }
     .surface-point span { color: #93acb4; font-size: 11px; line-height: 1.65; }
+    .surface-point .point-idx { display: block; color: #6f8e98; font: 9.5px "DM Mono", monospace; letter-spacing: .08em; margin-bottom: 4px; }
+    .surface-grid-text { grid-template-columns: 1fr; }
+    .surface-grid-text .surface-points { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
 
     /* results */
     .results { background: var(--white); border-block: 1px solid var(--line); }
     .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .case { margin: 0; }
     .case-image { overflow: hidden; border: 1px solid var(--line); background: #eef0eb; }
-    .case-image img { width: 100%; aspect-ratio: 1.48; object-fit: cover; transition: transform .5s ease; }
+    .case-image img { width: 100%; aspect-ratio: 2.0; object-fit: cover; object-position: center top; transition: transform .5s ease; }
     .case:hover .case-image img { transform: scale(1.015); }
     .case-caption { display: flex; justify-content: space-between; gap: 15px; padding-top: 11px; }
     .case-caption strong { font-size: 13px; font-weight: 600; }
@@ -251,6 +280,10 @@
       .run-card { min-height: 0; max-width: 680px; }
       .cap-grid { grid-template-columns: repeat(2, 1fr); }
       .surface-grid, .gates-grid, .idea-grid { grid-template-columns: 1fr; gap: 28px; }
+      .trace-grid { grid-template-columns: repeat(2, 1fr); }
+      .trace-step:nth-child(2) { border-right: 0; }
+      .trace-step:nth-child(1), .trace-step:nth-child(2) { border-bottom: 1px solid var(--dark-line); }
+      .surface-grid-text .surface-points { grid-template-columns: 1fr; }
       .steps { grid-template-columns: repeat(3, 1fr); row-gap: 23px; }
       .step:nth-child(3) { border: 0; margin: 0; padding-right: 0; }
       .limits-grid { grid-template-columns: repeat(2, 1fr); row-gap: 16px; }
@@ -263,7 +296,7 @@
       .nav-links a:not(.nav-cta) { display: none; }
       .nav-cta { padding: 7px 9px; font-size: 9.5px; }
       .hero { padding: 37px 0 26px; }
-      .hero h1 { font-size: clamp(39px, 11.5vw, 58px); margin-top: 13px; }
+      .hero h1 { font-size: clamp(37px, 10.4vw, 56px); margin-top: 13px; letter-spacing: -.055em; }
       .hero-lede { font-size: 13.5px; }
       .hero-actions { gap: 12px; }
       .hero-meta { gap: 11px; font-size: 9px; }
@@ -286,6 +319,12 @@
       .step h3 { margin-top: 10px; }
       .surface { padding: 54px 0 60px; }
       .case-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero-shot figcaption { flex-direction: column; gap: 3px; }
+      .hero-shot figcaption span:last-child { white-space: normal; }
+      .trace-grid { grid-template-columns: 1fr; }
+      .trace-step { padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--dark-line); }
+      .trace-step:nth-child(1), .trace-step:nth-child(2) { border-bottom: 1px solid var(--dark-line); }
+      .trace-step:last-child { border-bottom: 0; }
       .render-strip { grid-template-columns: 1fr; }
       .render-strip img { max-height: 230px; }
       .model-grid { grid-template-columns: 1fr; }
@@ -333,53 +372,65 @@
           </div>
         </div>
 
-        <aside class="run-card" aria-label="Varen Agent 一次真实任务的流程示意">
-          <div class="run-head">
-            <span class="run-kicker">AGENT RUN / READ-ONLY TRACE</span>
-            <span class="run-live">LIVE TRACE</span>
+        <figure class="hero-shot" aria-label="Varen CAD 实际界面：220 kV 融冰隔离开关装配检查">
+          <div class="hero-shot-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="title">Varen CAD — 220 kV 融冰隔离开关 · 国网交付案例</span>
+            <span class="tag">v0.30.0-beta</span>
           </div>
-          <div class="run-body">
-            <div class="run-step">
-              <span class="run-index">01</span>
-              <div>
-                <h3>调研 · researcher</h3>
-                <p>查标准与供应商资料，结果进入父会话。</p>
-                <code class="run-query">web_search("6061-T6 plate thickness")</code>
-                <div class="source-row"><span class="source-chip hot">3 sources</span><span class="source-chip">ISO / supplier</span><span class="source-chip">untrusted</span></div>
-              </div>
-            </div>
-            <div class="run-step">
-              <span class="run-index">02</span>
-              <div>
-                <h3>计划 · BOM gate</h3>
-                <p>零件、关键参数与位姿先列出，等你批准。</p>
-                <span class="run-approval">by user · plan locked</span>
-              </div>
-            </div>
-            <div class="run-step">
-              <span class="run-index">03</span>
-              <div>
-                <h3>建模 · finish_part</h3>
-                <p>单实体、几何验证、特征契约逐件通过后才归档。</p>
-                <div class="source-row"><span class="source-chip">single solid</span><span class="source-chip">contract matched</span></div>
-              </div>
-            </div>
-            <div class="run-step">
-              <span class="run-index">04</span>
-              <div>
-                <h3>交付 · export_assembly</h3>
-                <p>装配 STEP、预览与逐对干涉报告一起生成。</p>
-                <div class="source-row"><span class="source-chip hot">0 hard collisions</span><span class="source-chip">STEP + report</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="run-foot"><span>每一步可回放 · 失败不交付</span><b>界面流程示意</b></div>
-        </aside>
+          <picture>
+            <source type="image/webp" srcset="images/varen-220kv-isolator-960.webp 960w, images/varen-220kv-isolator.webp 1760w" sizes="(max-width: 1000px) 100vw, 600px">
+            <img src="images/varen-220kv-isolator-960.png" srcset="images/varen-220kv-isolator-960.png 960w, images/varen-220kv-isolator.png 1760w" sizes="(max-width: 1000px) 100vw, 600px" alt="Varen CAD 实际界面：左侧特征树、中间 220 kV 隔离开关三维视口、右侧 Agent 助手与装配检查" fetchpriority="high">
+          </picture>
+          <figcaption><span>实际产品界面 · 装配检查中</span><span>191 件装配 · 0 硬碰撞</span></figcaption>
+        </figure>
       </div>
     </header>
 
+    <section class="trace-band" aria-label="Varen Agent 一次真实任务的只读轨迹">
+      <div class="wrap">
+        <div class="trace-head"><span class="run-kicker">AGENT RUN / READ-ONLY TRACE</span><span class="run-live">LIVE TRACE</span></div>
+        <div class="trace-grid">
+          <article class="run-step trace-step">
+            <span class="run-index">01</span>
+            <div>
+              <h3>调研 · researcher</h3>
+              <p>查标准与供应商资料，结果进入父会话。</p>
+              <code class="run-query">web_search("6061-T6 plate thickness")</code>
+              <div class="source-row"><span class="source-chip hot">3 sources</span><span class="source-chip">ISO / supplier</span><span class="source-chip">untrusted</span></div>
+            </div>
+          </article>
+          <article class="run-step trace-step">
+            <span class="run-index">02</span>
+            <div>
+              <h3>计划 · BOM gate</h3>
+              <p>零件、关键参数与位姿先列出，等你批准。</p>
+              <span class="run-approval">by user · plan locked</span>
+            </div>
+          </article>
+          <article class="run-step trace-step">
+            <span class="run-index">03</span>
+            <div>
+              <h3>建模 · finish_part</h3>
+              <p>单实体、几何验证、特征契约逐件通过后才归档。</p>
+              <div class="source-row"><span class="source-chip">single solid</span><span class="source-chip">contract matched</span></div>
+            </div>
+          </article>
+          <article class="run-step trace-step">
+            <span class="run-index">04</span>
+            <div>
+              <h3>交付 · export_assembly</h3>
+              <p>装配 STEP、预览与逐对干涉报告一起生成。</p>
+              <div class="source-row"><span class="source-chip hot">0 hard collisions</span><span class="source-chip">STEP + report</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="trace-foot"><span>每一步可回放 · 失败不交付</span><b>界面流程示意</b></div>
+      </div>
+    </section>
+
     <div class="proof"><div class="wrap proof-grid">
-      <div class="proof-item"><b>52 内核 op</b><span>OpenCascade / build123d</span></div>
+      <div class="proof-item"><b>58 内核 op</b><span>OpenCascade / build123d</span></div>
       <div class="proof-item"><b>68 Agent 工具</b><span>建模、检索、文件与工作流</span></div>
       <div class="proof-item"><b>0 硬碰撞</b><span>示例装配逐对检查</span></div>
       <div class="proof-item"><b>失败会拦截</b><span>计划、几何、干涉与契约门禁</span></div>
@@ -390,14 +441,14 @@
         <div class="section-head">
           <span class="eyebrow">WHAT'S NEW / V0.30</span>
           <h2>Agent 不只生成几何，<br>也开始调研和复核。</h2>
-          <p>增强引擎把联网调研、只读子代理、多模态读图和工具过程带进同一个 CAD 会话。所有外部内容都标为不可信，所有关键动作仍经过门禁。</p>
+          <p>增强引擎把联网调研、只读子代理、多模态读图和真图回传带进同一个 CAD 会话；内核 v2.28 把精确选边、圆角预演、STEP 导入和拓扑测量变成公开能力。所有外部内容都标为不可信，所有关键动作仍经过门禁。</p>
         </div>
         <div class="cap-grid">
           <article class="cap-card"><div class="cap-top"><span class="cap-num">01 / RUNTIME</span><span class="cap-tag">ENHANCED</span></div><h3>增强 Agent 引擎</h3><p>内嵌运行时支持网页/项目文件读取、技能、上下文压缩与子代理；经典引擎仍可选，启动失败自动回退。</p></article>
           <article class="cap-card"><div class="cap-top"><span class="cap-num">02 / RESEARCH</span><span class="cap-tag">WEB</span></div><h3>联网调研，来源可见</h3><p><code>web_search</code> / <code>web_fetch</code> 在会话中显示查询、结果数和可点击来源；摘要标记为 untrusted，引用前可抓原文核对。</p></article>
-          <article class="cap-card"><div class="cap-top"><span class="cap-num">03 / SEARCH API</span><span class="cap-tag">DEEPSEEK</span></div><h3>搜索源可配置</h3><p>支持 Tavily 兼容端点、DeepSeek Search API 和官方云端回退；密钥只写入本机 <code>.env</code>，测试不覆盖已保存配置。</p></article>
+          <article class="cap-card"><div class="cap-top"><span class="cap-num">03 / KERNEL</span><span class="cap-tag">V2.28</span></div><h3>内核精确操作</h3><p>选边谓词（长度/半径/切线轴/相邻面）、圆角与倒角的 <code>selection</code> / <code>dry_run</code> / <code>max_fillet</code>、实体镜像、受控 STEP 导入与拓扑测量进入公开 op。</p></article>
           <article class="cap-card"><div class="cap-top"><span class="cap-num">04 / SUBAGENTS</span><span class="cap-tag">READ-ONLY</span></div><h3>researcher / dfm / verifier</h3><p>子代理可以检索、读取项目和运行只读查询/审查，但不能修改几何、计划或归档零件，结果回传父会话。</p></article>
-          <article class="cap-card"><div class="cap-top"><span class="cap-num">05 / VISION</span><span class="cap-tag">MULTIMODAL</span></div><h3>图纸直接进入规划</h3><p>支持视觉的规划模型直接接收草图/图纸图片，不再强制先做一段视觉预描述；纯文本模型仍可走预描述。</p></article>
+          <article class="cap-card"><div class="cap-top"><span class="cap-num">05 / VISION</span><span class="cap-tag">REAL PNG</span></div><h3>真图回传 + 图纸直达</h3><p>支持视觉的规划模型直接接收草图/图纸；<code>render_view</code> 把当前几何的 iso/front/top 真实 PNG 回传，模型与用户看到同一张图。</p></article>
           <article class="cap-card"><div class="cap-top"><span class="cap-num">06 / TRACE</span><span class="cap-tag">VISIBLE</span></div><h3>工具过程不再空白</h3><p>搜索、抓取、建模和审批都以工具卡呈现，带参数、结果数、错误和来源。Agent 做了什么，用户看得见。</p></article>
         </div>
       </div>
@@ -418,17 +469,13 @@
 
     <section class="surface">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">ONE WORKSPACE</span><h2>Agent、特征树和视口，<br>在同一张桌上。</h2><p>对话不是外挂聊天窗口：计划、工具调用、特征树、选面/选边和交付物都围绕同一个项目状态工作。</p></div>
-        <div class="surface-grid">
-          <div>
-            <div class="surface-frame"><img src="images/varen-ai-cad-workspace.png" alt="Varen CAD 工作区：三维视口、Agent 助手与参数化特征树" loading="lazy"></div>
-            <div class="surface-caption"><span>实际产品界面 · 视口 / Agent / 特征树</span><span>VAREN CAD / WORKSPACE</span></div>
-          </div>
+        <div class="section-head"><span class="eyebrow">ONE WORKSPACE</span><h2>Agent、特征树和视口，<br>在同一张桌上。</h2><p>上面那张界面就是这张桌子：计划、工具调用、特征树、选面/选边和交付物，都围绕同一个项目状态工作。</p></div>
+        <div class="surface-grid surface-grid-text">
           <div class="surface-points">
-            <div class="surface-point"><b>选面 / 选边直接驱动特征</b><span>圆角、倒角、抽壳和面上草图使用语义引用，不靠猜索引。</span></div>
-            <div class="surface-point"><b>计划和几何都可回放</b><span>批准的计划、特征参数与工具结果留在项目里，可撤销、重做和续做。</span></div>
-            <div class="surface-point"><b>交付物不是聊天附件</b><span>STEP、STL、装配报告、干涉检查和零件库版本一起归档，供下游复核。</span></div>
-            <div class="surface-point"><b>平台只提供工具，不替你做工程决定</b><span>尺寸假设、材料选择和制造放行必须由人确认。</span></div>
+            <div class="surface-point"><span class="point-idx">01</span><b>选面 / 选边直接驱动特征</b><span>圆角、倒角、抽壳和面上草图使用语义引用，不靠猜索引。</span></div>
+            <div class="surface-point"><span class="point-idx">02</span><b>计划和几何都可回放</b><span>批准的计划、特征参数与工具结果留在项目里，可撤销、重做和续做。</span></div>
+            <div class="surface-point"><span class="point-idx">03</span><b>交付物不是聊天附件</b><span>STEP、STL、装配报告、干涉检查和零件库版本一起归档，供下游复核。</span></div>
+            <div class="surface-point"><span class="point-idx">04</span><b>平台只提供工具，不替你做工程决定</b><span>尺寸假设、材料选择和制造放行必须由人确认。</span></div>
           </div>
         </div>
       </div>
@@ -441,8 +488,8 @@
           <span class="section-note">真实运行记录 · 概念设计 / 原型</span>
         </div>
         <div class="case-grid">
-          <figure class="case"><div class="case-image"><img src="images/varen-gearbox-assembly.png" alt="三级齿轮减速器 CAD 装配四视图" loading="lazy"></div><figcaption class="case-caption"><strong>1:100 三级齿轮减速器</strong><span>8 PARTS · 53 STEPS · 0 HARD COLLISIONS</span></figcaption></figure>
-          <figure class="case"><div class="case-image"><img src="images/varen-transmission-visual.png" alt="五挡手动变速器 CAD 装配与零件视图" loading="lazy"></div><figcaption class="case-caption"><strong>五挡手动变速器总成</strong><span>26 PARTS · 325 PAIRS CHECKED · 0 HARD COLLISIONS</span></figcaption></figure>
+          <figure class="case"><div class="case-image"><picture><source type="image/webp" srcset="images/varen-aircraft-engine-960.webp 960w, images/varen-aircraft-engine.webp 1760w" sizes="(max-width: 680px) 100vw, 560px"><img src="images/varen-aircraft-engine-960.png" srcset="images/varen-aircraft-engine-960.png 960w, images/varen-aircraft-engine.png 1760w" sizes="(max-width: 680px) 100vw, 560px" alt="Varen CAD 中的飞机发动机：曲轴箱与气缸装配，右侧为 Agent 执行记录" loading="lazy"></picture></div><figcaption class="case-caption"><strong>飞机发动机 · 曲轴箱与缸体</strong><span>PARAMETRIC B-REP · MULTI-PART · STEP</span></figcaption></figure>
+          <figure class="case"><div class="case-image"><picture><source type="image/webp" srcset="images/varen-v8-engine-960.webp 960w, images/varen-v8-engine.webp 1760w" sizes="(max-width: 680px) 100vw, 560px"><img src="images/varen-v8-engine-960.png" srcset="images/varen-v8-engine-960.png 960w, images/varen-v8-engine.png 1760w" sizes="(max-width: 680px) 100vw, 560px" alt="Varen CAD 中的 V8 活塞发动机：八缸缸体装配，左侧特征树与右侧 Agent 助手" loading="lazy"></picture></div><figcaption class="case-caption"><strong>V8 活塞发动机</strong><span>23 PARTS · 253 PAIRS CHECKED · 0 HARD COLLISIONS</span></figcaption></figure>
         </div>
         <div class="render-strip">
           <div class="render-strip-copy"><div><h3>几何证据渲染</h3><p>只显示特征边，消除三角化对角线噪声。渲染用来查看，不替代尺寸与拓扑实测。</p></div><span>BEFORE / AFTER</span></div>

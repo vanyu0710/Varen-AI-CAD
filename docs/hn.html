@@ -40,7 +40,8 @@
     .button.primary:hover { background: var(--accent); color: #fff; }
     .meta { margin-top: 14px; color: var(--muted); font-size: 13px; }
     .shot { border: 1px solid var(--line); background: #fff; padding: 8px; box-shadow: 0 18px 48px #16212b0d; }
-    .shot img { width: 100%; }
+    .shot picture { display: block; }
+    .shot img { width: 100%; height: auto; }
     .caption { padding-top: 8px; color: var(--muted); font-size: 12px; }
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
     .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -107,8 +108,8 @@
           <p class="meta" data-i18n="hero_meta">Windows x64 · AGPL-3.0-or-later · closed beta · <code>production_ready=false</code></p>
         </div>
         <figure class="shot" style="margin:0">
-          <img src="images/varen-hn-aircraft-engine.jpg" data-i18n-alt="hero_image_alt" alt="Varen CAD building an aircraft piston engine assembly in its workspace">
-          <figcaption class="caption" data-i18n="hero_caption">Aircraft piston engine demo in the agent workspace, with execution history and geometry review.</figcaption>
+          <picture><source type="image/webp" srcset="images/varen-aircraft-engine-960.webp 960w, images/varen-aircraft-engine.webp 1760w" sizes="(max-width: 900px) 100vw, 520px"><img src="images/varen-aircraft-engine-960.png" srcset="images/varen-aircraft-engine-960.png 960w, images/varen-aircraft-engine.png 1760w" sizes="(max-width: 900px) 100vw, 520px" data-i18n-alt="hero_image_alt" alt="Varen CAD building an aircraft engine assembly in its workspace" loading="lazy"></picture>
+          <figcaption class="caption" data-i18n="hero_caption">Aircraft engine: crankcase and cylinders in the agent workspace, with execution history and geometry review.</figcaption>
         </figure>
       </div>
     </section>
@@ -203,8 +204,8 @@
       hero_download: "Download Windows beta",
       hero_source: "View source",
       hero_meta: "Windows x64 · AGPL-3.0-or-later · closed beta · <code>production_ready=false</code>",
-      hero_image_alt: "Varen CAD building an aircraft piston engine assembly in its workspace",
-      hero_caption: "Aircraft piston engine demo in the agent workspace, with execution history and geometry review.",
+      hero_image_alt: "Varen CAD building an aircraft engine assembly in its workspace",
+      hero_caption: "Aircraft engine: crankcase and cylinders in the agent workspace, with execution history and geometry review.",
       strip_brep_title: "Parametric B-Rep",
       strip_brep_text: "OpenCascade-based geometry, not mesh-only output",
       strip_export_title: "STEP / STL export",
@@ -263,8 +264,8 @@
       hero_download: "下载 Windows 测试版",
       hero_source: "查看源码",
       hero_meta: "Windows x64 · AGPL-3.0-or-later · 封闭测试 · <code>production_ready=false</code>",
-      hero_image_alt: "Varen CAD 工作区内生成飞机活塞发动机装配体",
-      hero_caption: "飞机活塞发动机示例：Agent 工作区、执行历史与几何审查。",
+      hero_image_alt: "Varen CAD 工作区内生成的飞机发动机装配体",
+      hero_caption: "飞机发动机示例：曲轴箱与缸体、Agent 执行历史与几何审查。",
       strip_brep_title: "参数化 B-Rep",
       strip_brep_text: "基于 OpenCascade 的几何体，不只是网格输出",
       strip_export_title: "STEP / STL 导出",

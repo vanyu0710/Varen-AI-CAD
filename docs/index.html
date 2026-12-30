@@ -211,6 +211,13 @@
 
     /* results */
     .results { background: var(--white); border-block: 1px solid var(--line); }
+    /* flagship film */
+    .film { margin: 0 0 34px; }
+    .film-frame { border: 1px solid var(--line-strong); background: #06131e; }
+    .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #06131e; }
+    .film figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--line); background: #fbfaf6; }
+    .film figcaption strong { font-size: 12.5px; font-weight: 600; }
+    .film figcaption span { color: var(--blue); font: 9.5px "DM Mono", monospace; white-space: nowrap; }
     .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .case { margin: 0; }
     .case-image { overflow: hidden; border: 1px solid var(--line); background: #eef0eb; }
@@ -276,7 +283,8 @@
     .footer-links a:hover { color: var(--cyan); }
 
     @media(max-width: 1000px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .hero-copy, .hero-shot { min-width: 0; }
       .run-card { min-height: 0; max-width: 680px; }
       .cap-grid { grid-template-columns: repeat(2, 1fr); }
       .surface-grid, .gates-grid, .idea-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -319,6 +327,8 @@
       .step h3 { margin-top: 10px; }
       .surface { padding: 54px 0 60px; }
       .case-grid { grid-template-columns: 1fr; gap: 25px; }
+      .film figcaption { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .film figcaption span { white-space: normal; }
       .hero-shot figcaption { flex-direction: column; gap: 3px; }
       .hero-shot figcaption span:last-child { white-space: normal; }
       .trace-grid { grid-template-columns: 1fr; }
@@ -375,14 +385,14 @@
         <figure class="hero-shot" aria-label="Varen CAD 实际界面：220 kV 融冰隔离开关装配检查">
           <div class="hero-shot-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="title">Varen CAD — 220 kV 融冰隔离开关 · 国网交付案例</span>
+            <span class="title">Varen CAD — 220 kV 融冰隔离开关 · 电力装备技术交付案例</span>
             <span class="tag">v0.30.0-beta</span>
           </div>
           <picture>
             <source type="image/webp" srcset="images/varen-220kv-isolator-960.webp 960w, images/varen-220kv-isolator.webp 1760w" sizes="(max-width: 1000px) 100vw, 600px">
             <img src="images/varen-220kv-isolator-960.png" srcset="images/varen-220kv-isolator-960.png 960w, images/varen-220kv-isolator.png 1760w" sizes="(max-width: 1000px) 100vw, 600px" alt="Varen CAD 实际界面：左侧特征树、中间 220 kV 隔离开关三维视口、右侧 Agent 助手与装配检查" fetchpriority="high">
           </picture>
-          <figcaption><span>实际产品界面 · 装配检查中</span><span>191 件装配 · 0 硬碰撞</span></figcaption>
+          <figcaption><span>实际产品界面 · 装配检查中</span><span>191 件总装 · 0 处未豁免硬碰撞</span></figcaption>
         </figure>
       </div>
     </header>
@@ -487,6 +497,15 @@
           <div class="section-head"><span class="eyebrow">REAL OUTPUTS</span><h2>不是效果图，<br>是实际建出来的装配。</h2><p>以下为 Agent 工作流的真实任务结果。案例展示能力，不代表每个任务都能一次成功。</p></div>
           <span class="section-note">真实运行记录 · 概念设计 / 原型</span>
         </div>
+        <figure class="film" aria-label="Varen CAD 45 秒工程案例片">
+          <div class="film-frame">
+            <video id="flagship-film" controls muted loop playsinline preload="metadata" width="1920" height="1080" poster="images/varen-flagship-45-cover.png" aria-label="Varen CAD 45 秒工程案例片">
+              <source src="video/varen-flagship-45.mp4" type="video/mp4">
+              您的浏览器不支持 HTML5 视频。
+            </video>
+          </div>
+          <figcaption><strong>45 秒工程案例片</strong><span>真实几何 · 装配检查 · 工程证据</span></figcaption>
+        </figure>
         <div class="case-grid">
           <figure class="case"><div class="case-image"><picture><source type="image/webp" srcset="images/varen-aircraft-engine-960.webp 960w, images/varen-aircraft-engine.webp 1760w" sizes="(max-width: 680px) 100vw, 560px"><img src="images/varen-aircraft-engine-960.png" srcset="images/varen-aircraft-engine-960.png 960w, images/varen-aircraft-engine.png 1760w" sizes="(max-width: 680px) 100vw, 560px" alt="Varen CAD 中的飞机发动机：曲轴箱与气缸装配，右侧为 Agent 执行记录" loading="lazy"></picture></div><figcaption class="case-caption"><strong>飞机发动机 · 曲轴箱与缸体</strong><span>PARAMETRIC B-REP · MULTI-PART · STEP</span></figcaption></figure>
           <figure class="case"><div class="case-image"><picture><source type="image/webp" srcset="images/varen-v8-engine-960.webp 960w, images/varen-v8-engine.webp 1760w" sizes="(max-width: 680px) 100vw, 560px"><img src="images/varen-v8-engine-960.png" srcset="images/varen-v8-engine-960.png 960w, images/varen-v8-engine.png 1760w" sizes="(max-width: 680px) 100vw, 560px" alt="Varen CAD 中的 V8 活塞发动机：八缸缸体装配，左侧特征树与右侧 Agent 助手" loading="lazy"></picture></div><figcaption class="case-caption"><strong>V8 活塞发动机</strong><span>23 PARTS · 253 PAIRS CHECKED · 0 HARD COLLISIONS</span></figcaption></figure>
@@ -570,5 +589,51 @@
       </div>
     </div>
   </footer>
+  <script>
+    (() => {
+      const video = document.getElementById('flagship-film');
+      if (!video || !('IntersectionObserver' in window)) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduceMotion.matches) return;
+
+      let userPaused = false;
+      let programmaticPause = false;
+
+      video.addEventListener('pause', () => {
+        if (programmaticPause) {
+          programmaticPause = false;
+          return;
+        }
+        if (!video.ended) userPaused = true;
+      });
+      video.addEventListener('play', () => { userPaused = false; });
+
+      const pauseForMotionPreference = () => {
+        if (!video.paused) {
+          programmaticPause = true;
+          video.pause();
+        }
+      };
+      reduceMotion.addEventListener('change', (event) => {
+        if (event.matches) pauseForMotionPreference();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!userPaused && video.paused) video.play().catch(() => {});
+            return;
+          }
+          if (!video.paused) {
+            programmaticPause = true;
+            video.pause();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      observer.observe(video);
+    })();
+  </script>
 </body>
 </html>

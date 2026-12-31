@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta">Download Windows v0.30.0-beta</a></b> ·
+  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.31.0-beta">Download Windows v0.31.0-beta</a></b> ·
   <a href="README.md">简体中文</a> ·
   <a href="https://vanyu0710.github.io/Varen-AI-CAD/">Product page</a> ·
   <a href="docs/beta.md">Apply for the beta</a> ·
@@ -137,9 +137,9 @@ Varen CAD does not treat professional-sounding material names as engineering fac
 
 ### Windows package
 
-The published Windows package checked on GitHub is **v0.30.0-beta** (ZIP about 427 MiB; a setup.exe installer is also provided). The source [VERSION](VERSION) is `0.30.0-beta`. See [project status](docs/PROJECT_STATUS.md).
+The published Windows package checked on GitHub is **v0.31.0-beta** (ZIP and Windows setup are attached to the release). The source [VERSION](VERSION) is `0.31.0-beta`. See [project status](docs/PROJECT_STATUS.md).
 
-1. Open the [v0.30.0-beta release](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta). Download `VarenCAD-win64-0.30.0-beta.zip` and its `.sha256` attachment under **Assets** (or grab the `VarenCAD-setup-0.30.0-beta.exe` installer instead), not the source-code archives. Run `Get-FileHash .\VarenCAD-win64-0.30.0-beta.zip -Algorithm SHA256` and compare the result with the checksum file. Upgrading from 0.29 requires a manual download: the 0.29 updater caps archive entries and will reject this package.
+1. Open the [v0.31.0-beta release](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.31.0-beta). Download `VarenCAD-win64-0.31.0-beta.zip` and its `.sha256` attachment under **Assets** (place the optional `VarenCAD-setup-0.31.0-beta.exe` beside the ZIP), not the source-code archives. Run `Get-FileHash .\VarenCAD-win64-0.31.0-beta.zip -Algorithm SHA256` and compare the result with the checksum file. Upgrading from 0.29 requires a manual download: the 0.29 updater caps archive entries and will reject this package.
 2. Extract the archive and run `VarenCAD.exe` (the installer does this for you).
 3. Open **Settings → Model** and configure an OpenAI-compatible endpoint; if you do not host one, the built-in cloud model (invitation-code registration) works too.
 4. Try:

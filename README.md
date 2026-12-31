@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta">下载 Windows v0.30.0-beta</a></b> ·
+  <b><a href="https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.31.0-beta">下载 Windows v0.31.0-beta</a></b> ·
   <a href="README.en.md">English</a> ·
   <a href="https://vanyu0710.github.io/Varen-AI-CAD/">产品落地页</a> ·
   <a href="docs/beta.md">申请 Beta</a> ·
@@ -137,9 +137,9 @@ Varen CAD 不把“看起来专业”的材料名词当作工程事实：
 
 ### Windows 安装包
 
-本次在 GitHub 核对到的 Windows 安装包是 **v0.30.0-beta**（ZIP 约 427 MiB，另提供 setup.exe 安装器）。源码 [VERSION](VERSION) 为 `0.30.0-beta`，详见[项目状态](docs/PROJECT_STATUS.md)。
+本次在 GitHub 核对到的 Windows 安装包是 **v0.31.0-beta**（发行页提供 ZIP 与安装引导程序）。源码 [VERSION](VERSION) 为 `0.31.0-beta`，详见[项目状态](docs/PROJECT_STATUS.md)。
 
-1. 打开 [v0.30.0-beta 发布页](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.30.0-beta)，在 **Assets** 中下载 `VarenCAD-win64-0.30.0-beta.zip` 和配套 `.sha256` 文件（或直接下载 `VarenCAD-setup-0.30.0-beta.exe` 安装器），不要下载源码压缩包。运行 `Get-FileHash .\VarenCAD-win64-0.30.0-beta.zip -Algorithm SHA256`，将结果与校验文件比较。从 0.29 升级请手动下载覆盖程序目录（0.29 自带更新器的条目上限会把本包判为无效）。
+1. 打开 [v0.31.0-beta 发布页](https://github.com/vanyu0710/Varen-AI-CAD/releases/tag/v0.31.0-beta)，在 **Assets** 中下载 `VarenCAD-win64-0.31.0-beta.zip` 和配套 `.sha256` 文件。可另下载 `VarenCAD-setup-0.31.0-beta.exe`，与 ZIP 放在同一目录，不要下载源码压缩包。运行 `Get-FileHash .\VarenCAD-win64-0.31.0-beta.zip -Algorithm SHA256`，将结果与校验文件比较。从 0.29 升级请手动下载覆盖程序目录（0.29 自带更新器的条目上限会把本包判为无效）。
 2. 解压并运行 `VarenCAD.exe`（使用安装器时由安装器完成）。
 3. 打开 **设置 → 模型**，配置一个 OpenAI 兼容端点；没有自建端点时也可以用内置的云端模型（邀请码注册）。
 4. 试运行：
